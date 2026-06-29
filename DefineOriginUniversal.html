@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Child PostMessage Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    p { font-size: 15px; color: #333; }
+  </style>
+</head>
+<body>
+<h1>window.location.origin</h1>
+  <p>This is the child page. Click the button to send a postMessage to the parent.</p>
+  <button id="sendBtn">Send Message to Parent</button>
+  <script>
+    document.getElementById("sendBtn").addEventListener("click", function () {
+      
+      var payload = {
+        Type: "MCUBE",
+        Action: "OpenPanel",
+        Data: {
+          type: "incoming_call",
+          customerNumber: "9876543210",
+          didId: "1800123456",
+          refid: "REF123",
+          callid: "CALL999"
+        }
+      };
+      window.parent.postMessage(payload, window.location.origin);
+      alert(window.location.origin);
+      alert("Posted message to parent: with *" + JSON.stringify(payload));
+    });
+  </script>
+</body>
+</html>
